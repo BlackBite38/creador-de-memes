@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generador de Memes | FlaskApp</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+
+  <meta name="description" content="Crea memes personalizados fácilmente con este generador web construido con Flask." />
+</head>
+<body>
+  <header class="header">
+    <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="Logo Generador de Memes" class="logo" width="50" height="50" />
+    <nav>
+      <ul class="main-list">
+        <li><a href="#" class="nav-link active">Inicio</a></li>
+        <li><a href="#" class="nav-link">Colección</a></li>
+        <li><a href="#" class="nav-link">Comentarios</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main-container">
+    <section class="form-block">
+      <h1>🎨 Genera tu meme</h1>
+
+      <form method="POST" action="{{ url_for('index') }}" class="meme-form">
+        <div class="form-group">
+          <label for="image-selector">Selecciona un meme</label>
+          <select id="image-selector" name="image-selector">
+            <option value="logo.svg" {{ 'selected' if selected_image == 'logo.svg' else '' }}>Selecciona un meme</option>
+            <option value="meme_1.jpg" {{ 'selected' if selected_image == 'meme_1.jpg' else '' }}>Chica desastre</option>
+            <option value="meme_2.jpg" {{ 'selected' if selected_image == 'meme_2.jpg' else '' }}>Dos botones</option>
+            <option value="meme_3.jpg" {{ 'selected' if selected_image == 'meme_3.jpn' else '' }}>Gru</option>
+            <option value="meme_4.png" {{ 'selected' if selected_image == 'meme_4.png' else '' }}>Cerebro al dormir</option>
+            <option value="meme_5.png" {{ 'selected' if selected_image == 'meme_5.png' else '' }}>Inteligente</option>
+
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="textTop">Texto superior</label>
+          <input type="text" id="textTop" name="textTop" class="input_text" placeholder="Texto superior" value="{{ text_top or '' }}" />
+        </div>
+
+        <div class="form-group">
+          <label for="textBottom">Texto inferior</label>
+          <input type="text" id="textBottom" name="textBottom" class="input_text" placeholder="Texto inferior" value="{{ text_bottom or '' }}" />
+        </div>
+
+        <div class="form-group">
+          <label for="color-selector-top">Color del texto de arriba</label>
+          <select id="color-selector-top" name="color-selector-top">
+            <option value="white" {{ 'selected' if selected_color_top == 'white' else '' }}>Blanco</option>
+            <option value="black" {{ 'selected' if selected_color_top == 'black' else '' }}>Negro</option>
+            <option value="red" {{ 'selected' if selected_color_top == 'red' else '' }}>Rojo</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="color-selector-bottom">Color del texto de abajo</label>
+          <select id="color-selector-bottom" name="color-selector-bottom">
+            <option value="white" {{ 'selected' if selected_color_bottom == 'white' else '' }}>Blanco</option>
+            <option value="black" {{ 'selected' if selected_color_bottom == 'black' else '' }}>Negro</option>
+            <option value="red" {{ 'selected' if selected_color_top == 'red' else '' }}>Rojo</option>
+          </select>
+        </div>
+
+        <div class="form-group range-group">
+          <label for="textTop_y">
+            Posición Y del texto superior:
+            <span id="top_y_val">{{ text_top_y or 0 }}</span>
+          </label>
+          <input type="range" id="textTop_y" name="textTop_y" min="0" max="1000" value="{{ text_top_y or 0 }}" oninput="top_y_val.textContent = this.value" />
+        </div>
+        
+        <div class="form-group range-group">
+          <label for="textTop_x">
+            Posición X del texto superior:
+            <span id="top_x_val">{{ text_top_x or 0 }}</span>
+          </label>
+          <input type="range" id="textTop_x" name="textTop_x" min="0" max="1000" value="{{ text_top_x or 0 }}" oninput="top_x_val.textContent = this.value" />
+        </div>
+
+        <div class="form-group range-group">
+          <label for="textBottom_y">
+            Posición Y del texto inferior:
+            <span id="bottom_y_val">{{ text_bottom_y or 0 }}</span>
+          </label>
+          <input type="range" id="textBottom_y" name="textBottom_y" min="0" max="1000" value="{{ text_bottom_y or 0 }}" oninput="bottom_y_val.textContent = this.value" />
+        </div>
+
+        <div class="form-group range-group">
+          <label for="textBottom_x">
+            Posición X del texto inferior:
+            <span id="bottom_x_val">{{ text_bottom_x or 0 }}</span>
+          </label>
+          <input type="range" id="textBottom_x" name="textBottom_x" min="0" max="1000" value="{{ text_bottom_x or 0 }}" oninput="bottom_x_val.textContent = this.value" />
+        </div>
+
+        <button type="submit" class="btn-primary">Generar meme</button>
+      </form>
+    </section>
+
+    <section class="meme-block">
+      <p class="text_top" style="color: {{ selected_color_top }}; top: {{ text_top_y }}px; left: {{ text_top_x }}px;">{{ text_top }}</p>
+      <img class="meme" src="{{ url_for('serve_images', filename=selected_image) }}" alt="Meme seleccionado" />
+      <p class="text_bottom" style="color: {{ selected_color_bottom }}; top: {{ text_bottom_y }}px; left: {{ text_bottom_x }}px;">{{ text_bottom }}</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 Generador de Memes Flask. Creado con ❤️ y Flask.</p>
+  </footer>
+</body>
+</html>
